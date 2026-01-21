@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автоматизация производства | Экономьте до 30% расходов | ПИК-Интегратор</title>
+    <meta name="description" content="Автоматизация предприятий под ключ. Повышаем эффективность производства, снижаем расходы до 30%, предотвращаем аварии. Работаем с 2010 года, 150+ проектов.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === CSS Variables === */
+        :root {
+            --primary: #0d2b6e;
+            --primary-dark: #0a1f4d;
+            --primary-light: #1a3a8f;
+            --accent: #4fc3f7;
+            --accent-dark: #2a9fd9;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --dark: #343a40;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* === Reset & Base === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Slab', serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(13, 43, 110, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(13, 43, 110, 0.35);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+        }
+
+        /* === Header with USP (Уникальное торговое предложение) === */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .logo-tagline {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        /* === Hero Section (Осознание потребности) === */
+        .hero {
+            padding: 120px 0;
+            background: linear-gradient(135deg, rgba(13, 43, 110, 0.03) 0%, rgba(255, 255, 255, 1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+            border-radius: 0 0 0 100px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--primary-light);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .usp-list {
+            margin: 30px 0;
+            list-style: none;
+        }
+
+        .usp-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .usp-list li i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        .cta-box {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            max-width: 500px;
+            margin-top: 40px;
+        }
+
+        .cta-box h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cta-form input {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .cta-form button {
+            width: 100%;
+        }
+
+        /* === Problem Section (Формулировка проблемы) === */
+        .problem {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .problem h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .problem p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .problem-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .problem-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .problem-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* === Solution Section (Предложение решения) === */
+        .solution {
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .solution-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .solution-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .solution-card-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .solution-card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .solution-card-body {
+            padding: 30px;
+        }
+
+        .solution-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .solution-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .solution-features li i {
+            color: var(--success);
+        }
+
+        .solution-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .solution-price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        /* === Proof Section (Доказательства) === */
+        .proof {
+            background: linear-gradient(135deg, var(--light) 0%, #e8f4ff 100%);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 30px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .stat-text {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .testimonials {
+            margin-top: 60px;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial:before {
+            content: '"';
+            font-size: 8rem;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: -30px;
+            left: 20px;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        /* === CTA Section (Призыв к действию) === */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* === Footer === */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            margin-top: 10px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* === Responsive === */
+        @media (max-width: 992px) {
+            .hero-bg {
+                width: 40%;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero-bg {
+                display: none;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .problem-cards, .solution-cards, .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with USP -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div>
+                    <div class="logo-text">ПИК-Интегратор</div>
+                    <div class="logo-tagline">Автоматизация с измеримым результатом</div>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#problem">Проблемы</a></li>
+                    <li><a href="#solution">Решение</a></li>
+                    <li><a href="#proof">Результаты</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section - Осознание потребности (Awareness) -->
+    <section class="hero section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Автоматизируйте производство и <span style="color: var(--accent)">экономьте до 30%</span> расходов уже через 6 месяцев</h1>
+                <p class="hero-subtitle">150+ успешных проектов с 2010 года | Окупаемость от 6 месяцев | Гарантия 3 года</p>
+                <p>Мы создаем интеллектуальные системы управления, которые снижают затраты, предотвращают аварии и дают полный контроль над всем предприятием.</p>
+                
+                <ul class="usp-list">
+                    <li><i class="fas fa-check-circle"></i> Снижение операционных расходов на 20-30%</li>
+                    <li><i class="fas fa-check-circle"></i> Предотвращение аварий и простоев оборудования</li>
+                    <li><i class="fas fa-check-circle"></i> Точный учет энергоресурсов и материалов</li>
+                    <li><i class="fas fa-check-circle"></i> Управление производством с любого устройства</li>
+                </ul>
+                
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i> Рассчитать экономию для вашего предприятия
+                </a>
+            </div>
+            <div class="hero-bg"></div>
+        </div>
+    </section>
+
+    <!-- Problem Section - Формулировка проблемы (Problem Recognition) -->
+    <section id="problem" class="problem section">
+        <div class="container">
+            <h2>Знакомы ли вам эти проблемы?</h2>
+            <p>Типичные боли производственных предприятий, которые мы решаем ежедневно</p>
+            
+            <div class="problem-cards">
+                <div class="problem-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Растущие затраты</h3>
+                    <p>Электричество, сырье, зарплата персонала постоянно дорожают, а конкуренция усиливается</p>
+                </div>
+                
+                <div class="problem-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Аварии и простои</h3>
+                    <p>Внезапные поломки оборудования останавливают производство на часы или даже дни</p>
+                </div>
+                
+                <div class="problem-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Нет точных данных</h3>
+                    <p>Принимаете решения "на глазок", не зная реальной эффективности каждого участка</p>
+                </div>
+                
+                <div class="problem-card">
+                    <i class="fas fa-user-clock"></i>
+                    <h3>Зависимость от людей</h3>
+                    <p>Уход ключевого специалиста парализует работу, ошибки персонала стоят денег</p>
+                </div>
+            </div>
+            
+            <p style="margin-top: 50px; font-size: 1.1rem;">
+                <strong>Хорошие новости:</strong> эти проблемы решаются грамотной автоматизацией. 
+                Читайте дальше, чтобы узнать как.
+            </p>
+        </div>
+    </section>
+
+    <!-- Solution Section - Предложение решения (Solution Consideration) -->
+    <section id="solution" class="solution section">
+        <div class="container">
+            <h2 class="section-title">Наши решения приносят измеримый результат</h2>
+            <p class="section-subtitle">Выберите подходящий вариант автоматизации для вашего предприятия</p>
+            
+            <div class="solution-cards">
+                <!-- Решение 1 -->
+                <div class="solution-card">
+                    <div class="solution-card-header">
+                        <h3>Базовый контроль</h3>
+                        <p>Для малых производств</p>
+                    </div>
+                    <div class="solution-card-body">
+                        <p>Автоматизация ключевых участков с быстрой окупаемостью</p>
+                        
+                        <ul class="solution-features">
+                            <li><i class="fas fa-check"></i> Контроль 1-2 технологических линий</li>
+                            <li><i class="fas fa-check"></i> Базовый учет энергии и сырья</li>
+                            <li><i class="fas fa-check"></i> Предотвращение аварийных ситуаций</li>
+                            <li><i class="fas fa-check"></i> Панель управления на 1 рабочем месте</li>
+                        </ul>
+                        
+                        <div class="solution-price">
+                            от 1,2 млн ₽ <span> | окупаемость 8-12 мес</span>
+                        </div>
+                        
+                        <a href="#contact" class="btn btn-primary" style="width: 100%;">Рассчитать для моего производства</a>
+                    </div>
+                </div>
+                
+                <!-- Решение 2 -->
+                <div class="solution-card">
+                    <div class="solution-card-header">
+                        <h3>Комплексная автоматизация</h3>
+                        <p>Для средних предприятий</p>
+                    </div>
+                    <div class="solution-card-body">
+                        <p>Полный цикл автоматизации производства с интеграцией всех систем</p>
+                        
+                        <ul class="solution-features">
+                            <li><i class="fas fa-check"></i> Управление всем производством</li>
+                            <li><i class="fas fa-check"></i> Точный учет всех ресурсов</li>
+                            <li><i class="fas fa-check"></i> Прогнозная аналитика и отчеты</li>
+                            <li><i class="fas fa-check"></i> Мобильный доступ для руководства</li>
+                            <li><i class="fas fa-check"></i> Интеграция с 1С и ERP</li>
+                        </ul>
+                        
+                        <div class="solution-price">
+                            от 3,5 млн ₽ <span> | окупаемость 6-9 мес</span>
+                        </div>
+                        
+                        <a href="#contact" class="btn btn-primary" style="width: 100%;">Получить коммерческое предложение</a>
+                    </div>
+                </div>
+                
+                <!-- Решение 3 -->
+                <div class="solution-card">
+                    <div class="solution-card-header">
+                        <h3>Завод будущего</h3>
+                        <p>Для крупных производств</p>
+                    </div>
+                    <div class="solution-card-body">
+                        <p>Интеллектуальная система с AI элементами для максимальной эффективности</p>
+                        
+                        <ul class="solution-features">
+                            <li><i class="fas fa-check"></i> Все функции комплексной автоматизации</li>
+                            <li><i class="fas fa-check"></i> AI-оптимизация процессов</li>
+                            <li><i class="fas fa-check"></i> Цифровой двойник производства</li>
+                            <li><i class="fas fa-check"></i> Автоматическое планирование</li>
+                            <li><i class="fas fa-check"></i> Круглосуточная техподдержка</li>
+                        </ul>
+                        
+                        <div class="solution-price">
+                            от 8 млн ₽ <span> | окупаемость 12-18 мес</span>
+                        </div>
+                        
+                        <a href="#contact" class="btn btn-primary" style="width: 100%;">Запросить презентацию решения</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof Section - Доказательства (Evaluation) -->
+    <section id="proof" class="proof section">
+        <div class="container">
+            <h2 class="section-title">Доверяйте опыту, а не словам</h2>
+            <p class="section-subtitle">Наши цифры говорят сами за себя</p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-text">Реализованных проектов</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">12 лет</div>
+                    <div class="stat-text">Опыта в автоматизации</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">96%</div>
+                    <div class="stat-text">Клиентов обращаются повторно</div>
+                </div>
+                
+                <div class="stat">
+                    <div class="stat-number">6-18 мес</div>
+                    <div class="stat-text">Средняя окупаемость проектов</div>
+                </div>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-text">
+                        "После автоматизации нашего химического производства затраты на электроэнергию снизились на 28%, а количество аварийных остановок уменьшилось с 3-4 в месяц до нуля. Проект окупился за 11 месяцев. Теперь мы видим все процессы в реальном времени и можем принимать обоснованные решения."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ПК</div>
+                        <div class="author-info">
+                            <h4>Петр Козлов</h4>
+                            <p>Технический директор, "ХимПром"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#contact" class="btn btn-accent">
+                    <i class="fas fa-download"></i> Скачать кейсы (PDF, 8 страниц)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - Призыв к действию (Action) -->
+    <section id="contact" class="cta section">
+        <div class="container">
+            <h2>Готовы сократить расходы на 20-30%?</h2>
+            <p>Заполните форму, и наш эксперт подготовит индивидуальный расчет экономии для вашего предприятия. Это ни к чему вас не обязывает.</p>
+            
+            <div class="cta-box" style="margin: 0 auto;">
+                <h3>Получите расчет экономии за 24 часа</h3>
+                <form class="cta-form">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="tel" placeholder="Телефон" required>
+                    <input type="email" placeholder="E-mail" required>
+                    <input type="text" placeholder="Название предприятия">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i> Получить расчет экономии
+                    </button>
+                    <p style="font-size: 0.9rem; opacity: 0.8; text-align: center;">
+                        Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности
+                    </p>
+                </form>
+            </div>
+            
+            <div style="margin-top: 50px;">
+                <p>Или свяжитесь с нами напрямую:</p>
+                <div class="cta-buttons">
+                    <a href="tel:+79874222587" class="btn btn-accent">
+                        <i class="fas fa-phone"></i> +7 (987) 422-25-87
+                    </a>
+                    <a href="mailto:andrey.kama@mail.ru" class="btn btn-accent">
+                        <i class="fas fa-envelope"></i> andrey.kama@mail.ru
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ПИК-Интегратор</h3>
+                    <p>ООО «ПИК-Интегратор»<br>
+                    Автоматизация производств с 2010 года<br>
+                    ИНН 1650449525 | ОГРН 1251600056487</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Наши услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="#solution">Автоматизация производства</a></li>
+                        <li><a href="#solution">Умная энергетика</a></li>
+                        <li><a href="#solution">Проектирование АСУТП</a></li>
+                        <li><a href="#solution">Пуско-наладка</a></li>
+                        <li><a href="#solution">Обслуживание систем</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> г. Набережные Челны, ул. Ахметшина, 123А, оф. 211</p>
+                        <p><i class="fas fa-phone"></i> +7 (987) 422-25-87</p>
+                        <p><i class="fas fa-envelope"></i> andrey.kama@mail.ru</p>
+                        <p><i class="fas fa-clock"></i> Пн-Пт 9:00-18:00</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Бесплатные материалы</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-file-pdf"></i> Кейсы автоматизации</a></li>
+                        <li><a href="#"><i class="fas fa-calculator"></i> Калькулятор экономии</a></li>
+                        <li><a href="#"><i class="fas fa-book"></i> Гайд по выбору АСУТП</a></li>
+                        <li><a href="#"><i class="fas fa-play-circle"></i> Видеообзоры решений</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; <span id="currentYear"></span> ООО «ПИК-Интегратор». Все права защищены.<br>
+                Директор: Камалов Андрей Альбертович
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Form submission
+        document.querySelector('.cta-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо! Наш эксперт свяжется с вами в течение 24 часов для расчета экономии.');
+            this.reset();
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add scroll animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe cards for animation
+        document.querySelectorAll('.problem-card, .solution-card, .stat').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
